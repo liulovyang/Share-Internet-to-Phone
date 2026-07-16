@@ -119,20 +119,18 @@ class InternetSharer:
         source_name: Optional[str] = None,
         target_name: Optional[str] = None,
         configure_phone: bool = True,
-        gateway_ip: str = "8.8.8.8"
+        dns_servers: Optional[List[str]] = None,
     ) -> bool:
         """
         Start internet sharing.
 
         Args:
-            source_name: Name of the internet adapter (auto-detect if None)
-            target_name: Name of the USB adapter (auto-detect if None)
-            configure_phone: Whether to try configuring phone via ADB
-            gateway_ip: Test IP for internet connectivity check
-
-        Returns:
-            True if sharing was set up successfully
+            source_name:  Internet adapter name (auto-detect if None)
+            target_name:  USB adapter name (auto-detect if None)
+            configure_phone:  Whether to try ADB phone config
+            dns_servers:  List of DNS IPs (default: 8.8.8.8, 8.8.4.4)
         """
+        self._dns_servers = dns_servers or ["8.8.8.8", "8.8.4.4"]
         logger.info("=" * 60)
         logger.info("Starting Internet Sharing Setup...")
         logger.info("=" * 60)
@@ -244,7 +242,8 @@ class InternetSharer:
         logger.info("[+] INTERNET SHARING IS NOW ACTIVE!")
         logger.info("  Source: %s -> Target: %s", self._source.name, TARGET_SUBNET)
         logger.info("  USB Adapter IP: %s", TARGET_IP)
-        logger.info("  Phone should use: IP=%s, Gateway=%s, DNS=8.8.8.8", PHONE_IP, TARGET_IP)
+        logger.info("  Phone: IP=%s, Gateway=%s, DNS=%s",
+                   PHONE_IP, TARGET_IP, ", ".join(self._dns_servers))
         logger.info("=" * 60)
         logger.info("")
         logger.info("Phone-side options if ADB config failed:")
@@ -588,19 +587,20 @@ class InternetSharer:
         return False
 
     def _set_phone_dns(self, adb: str, device_arg: str):
-        """Set DNS on phone — try multiple methods."""
+        """Set DNS on phone using stored dns_servers."""
+        dns = self._dns_servers
+        dns1 = dns[0] if len(dns) > 0 else "8.8.8.8"
+        dns2 = dns[1] if len(dns) > 1 else dns1
+        dns_args = " ".join(dns)
         methods = [
-            # Method 1: setprop (needs root on many devices)
-            f'{adb} {device_arg} shell "setprop net.dns1 8.8.8.8; setprop net.dns2 8.8.4.4"',
-            # Method 2: ndc resolver
-            f'{adb} {device_arg} shell "ndc resolver setnetdns 0 \'\' 8.8.8.8 8.8.4.4" 2>/dev/null',
-            # Method 3: cmd net_network (Android 10+)
-            f'{adb} {device_arg} shell cmd net_network set_dns 0 8.8.8.8 8.8.4.4 2>/dev/null',
+            f'{adb} {device_arg} shell "setprop net.dns1 {dns1}; setprop net.dns2 {dns2}"',
+            f'{adb} {device_arg} shell "ndc resolver setnetdns 0 \'\' {dns_args}" 2>/dev/null',
+            f'{adb} {device_arg} shell cmd net_network set_dns 0 {dns_args} 2>/dev/null',
         ]
         for method in methods:
             returncode, stdout, _ = run_cmd(method, timeout=10)
             if returncode == 0 and 'Permission denied' not in stdout and 'Fail' not in stdout:
-                logger.info("  DNS set to 8.8.8.8 / 8.8.4.4")
+                logger.info("  DNS set to %s", dns_args)
                 return
         logger.warning("  Could not set DNS (may need root)")
 

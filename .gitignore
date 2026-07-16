@@ -1,6 +1,3 @@
-# Gnirehtet binaries (large, platform-specific)
-bin/
-
 # Python
 __pycache__/
 *.pyc
