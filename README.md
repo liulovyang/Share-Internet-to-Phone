@@ -1,6 +1,20 @@
 # Internet Sharing Tool
 
+> A virtual network cable between your PC and phone — share internet over USB.
+
 Share your PC's internet connection to a phone via USB. Supports Windows (WinNAT) and Linux (iptables).  For Chinese docs, see [README_zh.md](README_zh.md).
+
+## Disclaimer
+
+This tool acts as a **virtual Ethernet cable** between your computer and phone for legitimate network sharing purposes.  You must:
+
+- Use this software **only** on devices and networks you own or are authorized to manage.
+- Comply with **all applicable local and national cybersecurity laws and regulations** in your jurisdiction.
+- Not use this tool to bypass network restrictions, firewalls, or access controls without explicit authorization.
+
+The developer assumes **no liability** for any misuse, illegal activity, or damage resulting from the use of this software.  By using this tool, you agree that you are solely responsible for your actions.
+
+---
 
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-blue" alt="platform">
