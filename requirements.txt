@@ -1,0 +1,5 @@
+# Internet Sharing Tool - Dependencies
+# Core: Python standard library only (no external deps required)
+# Optional: psutil for better network stats display
+
+psutil>=5.9.0
