@@ -150,3 +150,7 @@ Share-Internet-to-Phone/
 ## 许可证
 
 MIT License。欢迎提交 Issue 和 Pull Request！
+
+## 致谢
+
+本项目集成了 Genymobile 的 **[Gnirehtet](https://github.com/Genymobile/gnirehtet)**，通过 ADB 实现反向网络共享。Gnirehtet 是目前最可靠的无需 root 即可将手机流量中转到电脑的方案。衷心感谢 Genymobile 团队开发了这一优秀工具。
