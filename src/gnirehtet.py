@@ -19,6 +19,7 @@ logger = logging.getLogger(__name__)
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN_DIR = os.path.join(ROOT_DIR, "src", "gnirehtet")
 
+
 BINARY_MAP = {
     "Windows": "gnirehtet.exe",
     "Linux":   "gnirehtet",
