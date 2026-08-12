@@ -160,3 +160,5 @@ MIT License. Issues and pull requests welcome!
 ## Acknowledgments
 
 This project integrates **[Gnirehtet](https://github.com/Genymobile/gnirehtet)** by Genymobile for reverse tethering over ADB.  Gnirehtet is the most reliable way to relay phone traffic through a PC without requiring root access.  Huge thanks to the Genymobile team for this excellent tool.
+
+My dear DeepSeek
